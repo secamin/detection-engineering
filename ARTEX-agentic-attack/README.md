@@ -4,7 +4,7 @@
 
 > [!CAUTION]
 > **Lab-developed content — tune before production use.**
-> The Sigma rules were tested offline with synthetic events (see [`tests/`](../../tests/)). The native SIEM queries
+> The Sigma rules were tested offline with synthetic events (see [`tests/`](../tests/)). The native SIEM queries
 > have not been run in a live tenant. Before deploying, adjust index names, log sources, field names and thresholds
 > to your environment. Provided as-is, for defensive use only, without warranty.
 
@@ -40,22 +40,22 @@ mean that ARTEX is absent.**
 ## Detection content in this repo
 | ID | Behaviour | ATT&CK | Sigma | Splunk | Sentinel | Cortex XDR | QRadar | ArcSight |
 |---|---|---|---|---|---|---|---|---|
-| A1 | Machine-speed path sweep | T1595.002, T1595.003 | [rule](../../rules/web/web_artex_path_sweep_burst.yml) | ✔ | ✔ | – | ✔ | ✔ |
-| A2 | Source map + config + API docs harvesting | T1595.003, T1594 | [rule](../../rules/web/web_artex_recon_marker_sequence.yml) | ✔ | ✔ | – | – | – |
+| A1 | Machine-speed path sweep | T1595.002, T1595.003 | [rule](../rules/web/web_artex_path_sweep_burst.yml) | ✔ | ✔ | – | ✔ | ✔ |
+| A2 | Source map + config + API docs harvesting | T1595.003, T1594 | [rule](../rules/web/web_artex_recon_marker_sequence.yml) | ✔ | ✔ | – | – | – |
 | A3 | User-Agent rotation from one source | T1595.002 | – | ✔ | ✔ | – | – | – |
-| A4 | LLM gateway endpoint enumeration | T1595.003, T1190 | [rule](../../rules/web/web_artex_llm_gateway_probe.yml) | ✔ | ✔ | – | ✔ | ✔ |
-| A5 | Command burst from web/DB service | T1059, T1505.003 | [Linux](../../rules/linux/proc_creation_lnx_artex_web_service_command_burst.yml), [Windows](../../rules/windows/proc_creation_win_artex_web_service_command_burst.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
-| A6 | Web shell write and retry | T1505.003 | [Linux](../../rules/linux/file_event_lnx_artex_web_script_write.yml), [Linux DB](../../rules/linux/file_event_lnx_artex_database_script_write.yml), [Windows](../../rules/windows/file_event_win_artex_web_script_write.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
-| A7 | Secret-file sweep | T1552.001, T1552.004, T1003.008 | [Linux](../../rules/linux/proc_creation_lnx_artex_secret_file_sweep.yml) | ✔ | ✔ | ✔ | – | – |
-| A8 | Callback / tunnel service from a server process | T1102, T1105, T1567 | [Linux](../../rules/linux/proc_creation_lnx_artex_web_service_callback.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| A4 | LLM gateway endpoint enumeration | T1595.003, T1190 | [rule](../rules/web/web_artex_llm_gateway_probe.yml) | ✔ | ✔ | – | ✔ | ✔ |
+| A5 | Command burst from web/DB service | T1059, T1505.003 | [Linux](../rules/linux/proc_creation_lnx_artex_web_service_command_burst.yml), [Windows](../rules/windows/proc_creation_win_artex_web_service_command_burst.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| A6 | Web shell write and retry | T1505.003 | [Linux](../rules/linux/file_event_lnx_artex_web_script_write.yml), [Linux DB](../rules/linux/file_event_lnx_artex_database_script_write.yml), [Windows](../rules/windows/file_event_win_artex_web_script_write.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| A7 | Secret-file sweep | T1552.001, T1552.004, T1003.008 | [Linux](../rules/linux/proc_creation_lnx_artex_secret_file_sweep.yml) | ✔ | ✔ | ✔ | – | – |
+| A8 | Callback / tunnel service from a server process | T1102, T1105, T1567 | [Linux](../rules/linux/proc_creation_lnx_artex_web_service_callback.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
 | A9 | Password spray, then success | T1110.003 | – | ✔ | ✔ | – | ✔ | ✔ |
-| A10 | Service principal secret guessing | T1110, T1078.004 | [rule](../../rules/cloud/azure_artex_service_principal_secret_guessing.yml) | ✔ | ✔ | – | – | – |
-| A11 | Application adds credential and grants role | T1098.001, T1098.003 | [rule](../../rules/cloud/azure_artex_app_credential_and_role_grant.yml) | ✔ | ✔ | – | – | – |
-| A12 | AWS permission probing | T1580, T1526 | [rule](../../rules/cloud/aws_artex_permission_probe_burst.yml) | ✔ | ✔ | – | – | – |
-| A13 | Kerberoasting burst | T1558.003 | [rule](../../rules/windows/win_security_artex_kerberoasting_burst.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
-| A14 | WinRM fan-out | T1021.006 | [rule](../../rules/windows/net_connection_win_artex_winrm_fanout.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| A10 | Service principal secret guessing | T1110, T1078.004 | [rule](../rules/cloud/azure_artex_service_principal_secret_guessing.yml) | ✔ | ✔ | – | – | – |
+| A11 | Application adds credential and grants role | T1098.001, T1098.003 | [rule](../rules/cloud/azure_artex_app_credential_and_role_grant.yml) | ✔ | ✔ | – | – | – |
+| A12 | AWS permission probing | T1580, T1526 | [rule](../rules/cloud/aws_artex_permission_probe_burst.yml) | ✔ | ✔ | – | – | – |
+| A13 | Kerberoasting burst | T1558.003 | [rule](../rules/windows/win_security_artex_kerberoasting_burst.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| A14 | WinRM fan-out | T1021.006 | [rule](../rules/windows/net_connection_win_artex_winrm_fanout.yml) | ✔ | ✔ | ✔ | ✔ | ✔ |
 | **A15** | **3+ detections over 3+ tactics on one entity in 15 min** | multiple | – | ✔ | ✔ | – | CRE | ✔ |
-| B1–B3 | Default ARTEX indicators | – | [web](../../rules/web/web_artex_default_tooling.yml), [Windows files](../../rules/windows/file_event_win_artex_default_artifacts.yml) | ✔ | ✔ | B3 | B1, B2 | ✔ |
+| B1–B3 | Default ARTEX indicators | – | [web](../rules/web/web_artex_default_tooling.yml), [Windows files](../rules/windows/file_event_win_artex_default_artifacts.yml) | ✔ | ✔ | B3 | B1, B2 | ✔ |
 
 Files: [`splunk.spl`](splunk.spl) · [`sentinel.kql`](sentinel.kql) · [`cortex_xdr.xql`](cortex_xdr.xql) · [`qradar.aql`](qradar.aql) · [`arcsight.txt`](arcsight.txt)
 
