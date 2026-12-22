@@ -1,0 +1,7 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "IPAddress": "198.51.100.20", "ServicePrincipalId": "00000000-0000-0000-0000-000000000001", "ResultType": 0},
+  {"timestamp": "2026-12-01T09:02:01Z", "IPAddress": "198.51.100.20", "ServicePrincipalId": "00000000-0000-0000-0000-000000000001", "ResultType": 0},
+  {"timestamp": "2026-12-01T09:04:01Z", "IPAddress": "198.51.100.20", "ServicePrincipalId": "00000000-0000-0000-0000-000000000001", "ResultType": 7000222},
+  {"timestamp": "2026-12-01T09:00:01Z", "IPAddress": "192.0.2.9", "ServicePrincipalId": "00000000-0000-0000-0000-000000000001", "ResultType": 7000215},
+  {"timestamp": "2026-12-01T09:02:01Z", "IPAddress": "192.0.2.9", "ServicePrincipalId": "00000000-0000-0000-0000-000000000001", "ResultType": 7000215}
+]

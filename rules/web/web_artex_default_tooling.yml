@@ -1,0 +1,41 @@
+title: ARTEX Default Tooling User-Agent
+id: 2e6297da-4a99-58c7-89f2-0c0153c6a10b
+status: experimental
+description: |
+    Detects the default User-Agent strings of ARTEX, its web-fetch library (norma) and known forks. High confidence
+    but LOW coverage: operators change these values easily, so no hit does NOT mean that ARTEX is absent.
+    Do not rely on it alone; pair it with the behaviour-based rules in the ARTEX pack.
+references:
+    - https://threatlabs.netskope.com/blog/2026/11/artex-behavior-detection
+    - https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+    - https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002
+logsource:
+    category: webserver
+detection:
+    selection_contains:
+        cs-user-agent|contains:
+            - 'artex-enrich'
+            - 'artex-pentest'
+            - 'artex-readonly'
+            - 'artex-selfupdate'
+            - '(ARTEX)'
+            - 'spa-api-recon'
+            - 'scopeweaver'
+    selection_norma:
+        cs-user-agent|startswith: 'norma/'
+    condition: 1 of selection_*
+falsepositives:
+    - Artex is also a company name; the strings below are narrowed to tool formats, but check internal applications
+    - Authorised red team use of ARTEX
+level: high
+fields:
+    - c-ip
+    - cs-uri-stem
+    - cs-user-agent
+    - sc-status

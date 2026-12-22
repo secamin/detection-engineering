@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "c-ip": "203.0.113.10", "cs-method": "GET", "sc-status": 200, "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0) ArtexPortal/3.1", "cs-uri-stem": "/"},
+  {"timestamp": "2026-12-01T09:00:01Z", "c-ip": "203.0.113.10", "cs-method": "GET", "sc-status": 200, "cs-user-agent": "curl/8.5.0", "cs-uri-stem": "/"}
+]

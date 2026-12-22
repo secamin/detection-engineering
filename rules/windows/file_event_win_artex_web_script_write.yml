@@ -1,0 +1,68 @@
+title: Agentic Attack Framework - Service Writes Web Script (Windows)
+id: 2e8ffbdf-ed2f-5fdd-a504-eedbc24e7e3d
+name: artex_win_script_write
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\w3wp.exe'
+            - '\httpd.exe'
+            - '\php-cgi.exe'
+            - '\java.exe'
+            - '\sqlservr.exe'
+            - '\mysqld.exe'
+    selection_file:
+        TargetFilename|endswith:
+            - '.aspx'
+            - '.ashx'
+            - '.asp'
+            - '.php'
+            - '.jsp'
+            - '.jspx'
+    filter_aspnet_temp:
+        TargetFilename|contains: '\Temporary ASP.NET Files\'
+    condition: all of selection_* and not filter_aspnet_temp
+falsepositives:
+    - Web deployment and CMS updates
+level: informational
+---
+title: Agentic Attack Framework - Web Shell Retry Burst (Windows)
+id: c64ed071-91d8-5632-99b5-1e8be0b8d39c
+status: experimental
+description: |
+    Behaviour-based detection of web shell deployment by an AI agent. A web or database service writes three or more
+    different server-side script files within 10 minutes, matching the incrementing web shell names seen in ARTEX intrusions.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1505.003
+correlation:
+    type: value_count
+    rules:
+        - artex_win_script_write
+    group-by:
+        - Computer
+    timespan: 10m
+    condition:
+        field: TargetFilename
+        gte: 3
+falsepositives:
+    - Web Deploy or CMS updates that run inside the IIS worker process; suppress during change windows
+level: high

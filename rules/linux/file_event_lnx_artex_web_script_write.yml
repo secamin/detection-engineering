@@ -1,0 +1,67 @@
+title: Agentic Attack Framework - Service Writes Web Script (Linux)
+id: f4a875e2-daa8-5556-af90-8826698741c3
+name: artex_lnx_script_write
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection_image:
+        Image|endswith:
+            - '/httpd'
+            - '/apache2'
+            - '/nginx'
+            - '/java'
+            - '/node'
+    selection_image_php:
+        Image|contains: '/php-fpm'
+    selection_file:
+        TargetFilename|endswith:
+            - '.php'
+            - '.phtml'
+            - '.jsp'
+            - '.jspx'
+    condition: 1 of selection_image* and selection_file
+falsepositives:
+    - CMS core, plugin or theme updates run by the web process; suppress during change windows
+    - Applications that write compiled templates or cache files as .php; exclude those cache paths
+level: informational
+---
+title: Agentic Attack Framework - Web Shell Retry Burst (Linux)
+id: 5490252a-b3da-56e4-849b-881557bb9894
+status: experimental
+description: |
+    Behaviour-based detection of web shell deployment by an AI agent. A web service process writes three or more different
+    script files within 10 minutes. ARTEX agents were seen writing web shells with incrementing names until one ran.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1505.003
+correlation:
+    type: value_count
+    rules:
+        - artex_lnx_script_write
+    group-by:
+        - Computer
+    timespan: 10m
+    condition:
+        field: TargetFilename
+        gte: 3
+falsepositives:
+    - CMS core, plugin or theme updates run by the web process; suppress during change windows
+    - Applications that write compiled templates or cache files as .php; exclude those cache paths
+level: high

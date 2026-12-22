@@ -1,0 +1,113 @@
+title: Agentic Attack Framework - Source Map Request
+id: debe5387-ea21-5c93-a9fe-4bc5e42c8ad8
+name: artex_recon_sourcemap
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.t1594
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|endswith:
+            - '.js.map'
+            - '.css.map'
+    condition: selection
+falsepositives:
+    - Normal application use
+level: informational
+---
+title: Agentic Attack Framework - Runtime Config Request
+id: 6c8e3aa3-015a-5d29-9c7a-0d32b2ab95cc
+name: artex_recon_runtime_config
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.t1594
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|endswith:
+            - '/env.js'
+            - '/config.json'
+            - '/.env'
+            - '/runtime-config.js'
+            - '/app-config.json'
+    condition: selection
+falsepositives:
+    - Normal application use
+level: informational
+---
+title: Agentic Attack Framework - API Documentation Request
+id: 5b3a248b-2ef5-56ca-8eb8-3c827a172cc5
+name: artex_recon_api_docs
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.t1594
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-stem|contains:
+            - '/swagger'
+            - '/openapi.json'
+            - '/api-docs'
+            - '/v3/api-docs'
+            - '/graphiql'
+    condition: selection
+falsepositives:
+    - Normal application use
+level: informational
+---
+title: Agentic Attack Framework - Front-End Harvesting Sequence
+id: 980f65c0-1f74-54e7-8284-8a8e2a284949
+status: experimental
+description: |
+    Behaviour-based detection of the application mapping that ARTEX workers do before exploitation. One client
+    requests JavaScript source maps, runtime configuration AND API documentation within 10 minutes. Each request is
+    ordinary; the combination from one source in a short window is not.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.t1594
+correlation:
+    type: temporal
+    rules:
+        - artex_recon_sourcemap
+        - artex_recon_runtime_config
+        - artex_recon_api_docs
+    group-by:
+        - c-ip
+    timespan: 10m
+falsepositives:
+    - Developers and QA testing the application; exclude internal ranges
+    - Authorised web application scanners
+level: medium

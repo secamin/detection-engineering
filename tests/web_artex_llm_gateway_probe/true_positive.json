@@ -1,0 +1,5 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "c-ip": "203.0.113.10", "cs-method": "GET", "sc-status": 401, "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64)", "cs-uri-stem": "/v1/models"},
+  {"timestamp": "2026-12-01T09:00:06Z", "c-ip": "203.0.113.10", "cs-method": "GET", "sc-status": 401, "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64)", "cs-uri-stem": "/v0/management/config"},
+  {"timestamp": "2026-12-01T09:00:11Z", "c-ip": "203.0.113.10", "cs-method": "GET", "sc-status": 401, "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64)", "cs-uri-stem": "/v1/responses"}
+]

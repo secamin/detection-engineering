@@ -1,0 +1,59 @@
+title: Agentic Attack Framework - Web Client Error Response
+id: 3c90b924-497f-5023-87f1-e9394335e3a6
+name: artex_web_client_error
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002
+    - attack.t1595.003
+logsource:
+    category: webserver
+detection:
+    selection:
+        sc-status:
+            - 400
+            - 401
+            - 403
+            - 404
+            - 405
+    condition: selection
+falsepositives:
+    - Normal client errors
+level: informational
+---
+title: Agentic Attack Framework - Machine-Speed Path Sweep
+id: 3fba0241-3973-5ad7-8a06-5c83116c9680
+status: experimental
+description: |
+    Behaviour-based detection of ARTEX-style reconnaissance: one client receiving 4xx responses on 50 or more
+    different paths within one minute. It does not depend on the User-Agent or source IP, which operators change.
+    Also fires for other agentic frameworks and for conventional scanners.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002
+    - attack.t1595.003
+correlation:
+    type: value_count
+    rules:
+        - artex_web_client_error
+    group-by:
+        - c-ip
+    timespan: 1m
+    condition:
+        field: cs-uri-stem
+        gte: 50
+falsepositives:
+    - Authorised vulnerability scanners, uptime monitoring and search crawlers; allowlist by source IP
+    - Many users behind one NAT or CDN address; log the real client IP (X-Forwarded-For)
+level: medium

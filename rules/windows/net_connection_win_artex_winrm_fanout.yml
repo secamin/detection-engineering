@@ -1,0 +1,56 @@
+title: Agentic Attack Framework - Outbound WinRM Connection
+id: e434c5c5-2512-561d-98b8-6d1f68536317
+name: artex_win_winrm_out
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+    - https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.lateral-movement
+    - attack.t1021.006
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Initiated: 'true'
+        DestinationPort:
+            - 5985
+            - 5986
+    condition: selection
+falsepositives:
+    - Remote administration
+level: informational
+---
+title: Agentic Attack Framework - WinRM Fan-Out
+id: cddab476-3390-5bbb-9ed3-6251ed40bc1e
+status: experimental
+description: |
+    Detects one host opening WinRM connections (5985/5986) to 10 or more different destinations within 10 minutes, as
+    seen when an agent tests stolen credentials across the network. If the source has no sensor (attacker VM or pivot),
+    use firewall or NDR data with the same logic.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+    - https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.lateral-movement
+    - attack.t1021.006
+correlation:
+    type: value_count
+    rules:
+        - artex_win_winrm_out
+    group-by:
+        - Computer
+    timespan: 10m
+    condition:
+        field: DestinationIp
+        gte: 10
+falsepositives:
+    - Management servers (SCCM, Ansible, Windows Admin Center, monitoring); allowlist by host
+level: high

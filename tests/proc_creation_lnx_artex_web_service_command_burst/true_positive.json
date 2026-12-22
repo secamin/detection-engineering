@@ -1,0 +1,7 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "ParentImage": "/usr/sbin/php-fpm8.3", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c id"},
+  {"timestamp": "2026-12-01T09:00:21Z", "ParentImage": "/usr/sbin/php-fpm8.3", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c uname -a"},
+  {"timestamp": "2026-12-01T09:00:41Z", "ParentImage": "/usr/sbin/php-fpm8.3", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c ls /var/www"},
+  {"timestamp": "2026-12-01T09:01:01Z", "ParentImage": "/usr/sbin/php-fpm8.3", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c cat /etc/passwd"},
+  {"timestamp": "2026-12-01T09:01:21Z", "ParentImage": "/usr/sbin/php-fpm8.3", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c ss -tlnp"}
+]

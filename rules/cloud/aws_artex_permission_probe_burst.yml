@@ -1,0 +1,59 @@
+title: Agentic Attack Framework - AWS Dry Run Or Denied Call
+id: 45fa57db-b591-5911-b832-a21bcfdf1872
+name: artex_aws_denied_call
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.discovery
+    - attack.t1580
+    - attack.t1526
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        errorCode:
+            - 'Client.DryRunOperation'
+            - 'Client.UnauthorizedOperation'
+            - 'AccessDenied'
+            - 'AccessDeniedException'
+    condition: selection
+falsepositives:
+    - Least-privilege roles with occasional denied calls
+level: informational
+---
+title: Agentic Attack Framework - AWS Permission Probe Burst
+id: 38a01f6a-cd12-5039-9e88-cbe1d1772695
+status: experimental
+description: |
+    Detects one identity from one source IP receiving DryRun or access-denied results on five or more different API
+    actions within five minutes. This matches an agent measuring what a stolen key can do.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+    - https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.discovery
+    - attack.t1580
+    - attack.t1526
+correlation:
+    type: value_count
+    rules:
+        - artex_aws_denied_call
+    group-by:
+        - userIdentity.arn
+        - sourceIPAddress
+    timespan: 5m
+    condition:
+        field: eventName
+        gte: 5
+falsepositives:
+    - Cloud security posture tools and IAM policy testing; allowlist by role ARN
+    - New workloads with incomplete IAM policies
+level: medium

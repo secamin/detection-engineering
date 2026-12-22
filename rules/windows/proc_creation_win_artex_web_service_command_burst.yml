@@ -1,0 +1,81 @@
+title: Agentic Attack Framework - Web Or Database Service Spawns Tool (Windows)
+id: def912cf-9c73-55d4-9f81-ddbce071720e
+name: artex_win_service_spawn
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1059.003
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+            - '\httpd.exe'
+            - '\nginx.exe'
+            - '\php-cgi.exe'
+            - '\java.exe'
+            - '\node.exe'
+            - '\sqlservr.exe'
+            - '\mysqld.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\curl.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+            - '\whoami.exe'
+            - '\net.exe'
+            - '\nltest.exe'
+            - '\tasklist.exe'
+    condition: all of selection_*
+falsepositives:
+    - Java, Node.js or CI/CD services that run shell scripts by design; exclude build and automation servers
+    - Monitoring agents and database backup scripts
+level: informational
+---
+title: Agentic Attack Framework - Command Burst From Web Or Database Service (Windows)
+id: d1b7c394-cd7b-545c-b110-0a0cadfd17c2
+status: experimental
+description: |
+    Behaviour-based detection of post-exploitation by an AI agent. IIS, an application server or a database service
+    starts five or more DIFFERENT shell, download or discovery commands within 10 minutes. Agents adapt each command
+    to the previous output, so command lines vary quickly.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1059.003
+    - attack.persistence
+    - attack.t1505.003
+correlation:
+    type: value_count
+    rules:
+        - artex_win_service_spawn
+    group-by:
+        - Computer
+    timespan: 10m
+    condition:
+        field: CommandLine
+        gte: 5
+falsepositives:
+    - Java, Node.js or CI/CD services that run shell scripts by design; exclude build and automation servers
+    - Monitoring agents and database backup scripts
+level: high

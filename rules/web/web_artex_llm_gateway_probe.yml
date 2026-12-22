@@ -1,0 +1,71 @@
+title: Agentic Attack Framework - Rejected LLM Gateway Request
+id: 631cfdf3-a0b8-59a5-b313-e99c1b2af4dc
+name: artex_llm_gateway_rejected
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+    - https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.initial-access
+    - attack.t1190
+logsource:
+    category: webserver
+detection:
+    selection_path:
+        cs-uri-stem|startswith:
+            - '/v1/models'
+            - '/v1/responses'
+            - '/v1/chat/completions'
+            - '/v1/messages'
+            - '/v0/management/config'
+            - '/api/v1/auth/login'
+            - '/api/tags'
+    selection_status:
+        sc-status:
+            - 401
+            - 403
+            - 404
+            - 429
+    condition: all of selection_*
+falsepositives:
+    - Clients with an expired API key
+level: informational
+---
+title: Agentic Attack Framework - LLM Gateway Endpoint Enumeration
+id: 3f0ffda9-8969-5134-a267-b5b158d669d1
+status: experimental
+description: |
+    Detects one client being rejected on three or more different LLM gateway or AI application endpoints within
+    10 minutes. Theft of AI provider keys from exposed gateways (LiteLLM, One API, New API, Sub2API, Dify, Langflow)
+    was the main ARTEX campaign reported by Amazon. Hits on hosts that run no AI service are still useful: they show
+    that the source is scanning for one.
+references:
+    - https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+    - https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.reconnaissance
+    - attack.t1595.003
+    - attack.initial-access
+    - attack.t1190
+correlation:
+    type: value_count
+    rules:
+        - artex_llm_gateway_rejected
+    group-by:
+        - c-ip
+    timespan: 10m
+    condition:
+        field: cs-uri-stem
+        gte: 3
+falsepositives:
+    - Misconfigured internal AI clients or SDKs trying several API versions
+    - Authorised scanners
+level: medium

@@ -1,0 +1,85 @@
+title: Agentic Attack Framework - Web Or Database Service Spawns Tool (Linux)
+id: 8be809a3-2f86-5cb6-b90e-57477c4a2acb
+name: artex_lnx_service_spawn
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.execution
+    - attack.t1059.004
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/httpd'
+            - '/apache2'
+            - '/nginx'
+            - '/java'
+            - '/node'
+            - '/gunicorn'
+            - '/uvicorn'
+            - '/mysqld'
+            - '/mariadbd'
+            - '/postgres'
+    selection_parent_php:
+        ParentImage|contains: '/php-fpm'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+            - '/id'
+            - '/whoami'
+            - '/uname'
+            - '/python3'
+            - '/perl'
+    condition: 1 of selection_parent* and selection_child
+falsepositives:
+    - Java, Node.js or CI/CD services that run shell scripts by design; exclude build and automation servers
+    - Monitoring agents and database backup scripts
+level: informational
+---
+title: Agentic Attack Framework - Command Burst From Web Or Database Service (Linux)
+id: a71f2bc5-a1d9-5fa1-a10d-2929ae879522
+status: experimental
+description: |
+    Behaviour-based detection of post-exploitation by an AI agent. A web, application or database service starts five
+    or more DIFFERENT shell, download or discovery commands within 10 minutes. Agents try, read the output and adapt,
+    so command lines vary quickly. Scheduled jobs normally repeat the same few command lines.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.execution
+    - attack.t1059.004
+    - attack.persistence
+    - attack.t1505.003
+correlation:
+    type: value_count
+    rules:
+        - artex_lnx_service_spawn
+    group-by:
+        - Computer
+    timespan: 10m
+    condition:
+        field: CommandLine
+        gte: 5
+falsepositives:
+    - Java, Node.js or CI/CD services that run shell scripts by design; exclude build and automation servers
+    - Monitoring agents and database backup scripts
+level: high
