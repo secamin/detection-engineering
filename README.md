@@ -20,6 +20,7 @@ rules/
   cloud/        AWS / Azure / M365 / GCP detections
   web/          Web server / WAF / proxy detections
 detections/     Per-threat packs: write-up + native SIEM queries (QRadar, ArcSight, Sentinel, Cortex XDR)
+ARTEX-agentic-attack/  ARTEX pack: write-up + native SIEM queries (Splunk, Sentinel, Cortex XDR, QRadar, ArcSight)
 templates/      Rule template to copy for new detections
 tests/          Sample events / test cases per rule
 docs/           Detection lifecycle, naming and contribution guide
@@ -31,7 +32,7 @@ docs/           Detection lifecycle, naming and contribution guide
 | Threat | Severity | Pack |
 |---|---|---|
 | CVE-2026-109618 / CVE-2026-109619 — PHP2Shell (PHP unauthenticated RCE) | Critical (CVSS 9.2) | [detections/CVE-2026-109618-php2shell](detections/CVE-2026-109618-php2shell/) |
-| ARTEX — agentic AI attack framework (behaviour-first, multi-stage) | High | [detections/ARTEX-agentic-attack](detections/ARTEX-agentic-attack/) |
+| ARTEX — agentic AI attack framework (behaviour-first, multi-stage) | High | [ARTEX-agentic-attack](ARTEX-agentic-attack/) |
 
 ## Rule lifecycle
 
