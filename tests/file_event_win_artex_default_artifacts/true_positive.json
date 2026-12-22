@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "Image": "C:\\Windows\\System32\\cmd.exe", "Computer": "web01", "TargetFilename": "C:\\ProgramData\\artx5v\\a.txt"},
+  {"timestamp": "2026-12-01T09:00:06Z", "Image": "C:\\Windows\\System32\\cmd.exe", "Computer": "web01", "TargetFilename": "C:\\Windows\\Temp\\artex-i37257.txt"}
+]

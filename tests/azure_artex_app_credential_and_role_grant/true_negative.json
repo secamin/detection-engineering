@@ -1,0 +1,7 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "InitiatedBy": {"app": {"servicePrincipalId": "sp-2"}}, "OperationName": "Update application – Certificates and secrets management"},
+  {"timestamp": "2026-12-01T09:05:01Z", "InitiatedBy": {"app": {"servicePrincipalId": "sp-2"}}, "OperationName": "Update application – Certificates and secrets management"},
+  {"timestamp": "2026-12-01T09:10:01Z", "InitiatedBy": {"app": {"servicePrincipalId": "sp-2"}}, "OperationName": "Update application – Certificates and secrets management"},
+  {"timestamp": "2026-12-01T09:00:01Z", "InitiatedBy": {"user": {"id": "admin-1"}}, "OperationName": "Add member to role"},
+  {"timestamp": "2026-12-01T09:01:01Z", "InitiatedBy": {"user": {"id": "admin-1"}}, "OperationName": "Add service principal credentials"}
+]

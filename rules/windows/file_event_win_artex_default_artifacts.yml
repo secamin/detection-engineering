@@ -1,0 +1,30 @@
+title: ARTEX Default File Artifacts On Windows
+id: a10f9a69-486e-5e0f-bc70-ed8d3ad09467
+status: experimental
+description: |
+    Detects file and folder names left by ARTEX agents in reported intrusions. High confidence but LOW coverage:
+    the names come from default prompts and are easily changed. Use it to raise confidence and to scope an incident.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+    - https://threatlabs.netskope.com/blog/2026/11/artex-behavior-detection
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_name:
+        TargetFilename|contains:
+            - '\ProgramData\artx'
+            - '\Temp\artex_stage\'
+            - '\artex-probe'
+    selection_numbered:
+        TargetFilename|re: '(?i)\\(artex-i\d{3,}|artx_s\d+)'
+    condition: 1 of selection_*
+falsepositives:
+    - Software from companies named Artex; check the path and signer
+    - Authorised red team use of ARTEX
+level: high

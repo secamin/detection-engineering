@@ -1,0 +1,57 @@
+title: Agentic Attack Framework - RC4 Service Ticket Request
+id: 5599398a-740c-5064-b5d9-b03ac0a7fbd9
+name: artex_win_rc4_ticket
+status: experimental
+description: |
+    Building block for the correlation rule in this file. Do not alert on it alone.
+references:
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        TicketEncryptionType: '0x17'
+    filter_accounts:
+        ServiceName|endswith: '$'
+    filter_krbtgt:
+        ServiceName: 'krbtgt'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Legacy applications that need RC4
+level: informational
+---
+title: Agentic Attack Framework - Kerberoasting Burst
+id: 10966283-f5fb-58f9-87b3-e230149dc4ed
+status: experimental
+description: |
+    Detects one account requesting RC4 (0x17) service tickets for 10 or more different services within 10 minutes.
+    Kerberoasting was reported in ARTEX intrusions after initial access. AES-only roasting is not covered.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+correlation:
+    type: value_count
+    rules:
+        - artex_win_rc4_ticket
+    group-by:
+        - TargetUserName
+    timespan: 10m
+    condition:
+        field: ServiceName
+        gte: 10
+falsepositives:
+    - Vulnerability scanners and identity audit tools; allowlist by account
+    - Legacy environments where RC4 is still the default; raise the threshold
+level: high

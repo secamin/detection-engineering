@@ -31,6 +31,7 @@ docs/           Detection lifecycle, naming and contribution guide
 | Threat | Severity | Pack |
 |---|---|---|
 | CVE-2026-109618 / CVE-2026-109619 — PHP2Shell (PHP unauthenticated RCE) | Critical (CVSS 9.2) | [detections/CVE-2026-109618-php2shell](detections/CVE-2026-109618-php2shell/) |
+| ARTEX — agentic AI attack framework (behaviour-first, multi-stage) | High | [detections/ARTEX-agentic-attack](detections/ARTEX-agentic-attack/) |
 
 ## Rule lifecycle
 

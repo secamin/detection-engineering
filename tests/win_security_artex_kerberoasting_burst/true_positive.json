@@ -1,0 +1,14 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app0"},
+  {"timestamp": "2026-12-01T09:00:03Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app1"},
+  {"timestamp": "2026-12-01T09:00:05Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app2"},
+  {"timestamp": "2026-12-01T09:00:07Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app3"},
+  {"timestamp": "2026-12-01T09:00:09Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app4"},
+  {"timestamp": "2026-12-01T09:00:11Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app5"},
+  {"timestamp": "2026-12-01T09:00:13Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app6"},
+  {"timestamp": "2026-12-01T09:00:15Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app7"},
+  {"timestamp": "2026-12-01T09:00:17Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app8"},
+  {"timestamp": "2026-12-01T09:00:19Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app9"},
+  {"timestamp": "2026-12-01T09:00:21Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app10"},
+  {"timestamp": "2026-12-01T09:00:23Z", "EventID": 4769, "TicketEncryptionType": "0x17", "TargetUserName": "jdoe@LAB.LOCAL", "Computer": "dc01", "ServiceName": "svc_app11"}
+]

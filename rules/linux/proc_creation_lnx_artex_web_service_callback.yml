@@ -1,0 +1,53 @@
+title: Web Or Database Service Contacts Callback Or Tunnel Service (Linux)
+id: 6990c2ca-3504-5a0a-ad2d-8f0061a601f9
+status: experimental
+description: |
+    Detects a web, application or database service (directly or through a shell) that runs curl, wget or netcat against
+    a request-capture or tunnelling service. ARTEX operators were seen using rotating webhook.site URLs to deliver
+    scripts and return command output. A server process has almost no legitimate reason to do this.
+references:
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+author: secamin
+date: 2026-12-23
+tags:
+    - attack.command-and-control
+    - attack.t1102
+    - attack.t1105
+    - attack.exfiltration
+    - attack.t1567
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/httpd'
+            - '/apache2'
+            - '/nginx'
+            - '/java'
+            - '/node'
+            - '/gunicorn'
+            - '/uvicorn'
+            - '/mysqld'
+            - '/mariadbd'
+            - '/postgres'
+    selection_parent_php:
+        ParentImage|contains: '/php-fpm'
+    selection_tool:
+        CommandLine|contains:
+            - 'curl'
+            - 'wget'
+            - 'nc '
+            - 'ncat'
+    selection_service:
+        CommandLine|contains:
+            - 'webhook.site'
+            - 'interact.sh'
+            - '.oast.'
+            - 'ngrok'
+            - 'trycloudflare.com'
+    condition: 1 of selection_parent* and selection_tool and selection_service
+falsepositives:
+    - Developers testing webhooks on a non-production server
+level: high

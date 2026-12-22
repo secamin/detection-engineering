@@ -1,0 +1,8 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "RunInstances"},
+  {"timestamp": "2026-12-01T09:00:11Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "CreateKeyPair"},
+  {"timestamp": "2026-12-01T09:00:21Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "AllocateAddress"},
+  {"timestamp": "2026-12-01T09:00:31Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "CreateVolume"},
+  {"timestamp": "2026-12-01T09:00:41Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "CreateImage"},
+  {"timestamp": "2026-12-01T09:00:51Z", "errorCode": "Client.DryRunOperation", "sourceIPAddress": "203.0.113.10", "userIdentity": {"arn": "arn:aws:iam::111111111111:user/ci"}, "eventName": "CreateSnapshot"}
+]

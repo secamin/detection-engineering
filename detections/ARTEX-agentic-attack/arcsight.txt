@@ -1,0 +1,106 @@
+# ARTEX Agentic AI Attack Framework - Micro Focus ArcSight ESM (CEF fields)
+# Structure: Section A = behaviour-based (primary, survives attacker changes)
+#            Section B = default ARTEX indicators (high confidence, low coverage - unmodified tooling only)
+# HTTP status (deviceCustomString2), command line (deviceCustomString4) and ticket encryption (deviceCustomString5)
+# mappings vary by connector; adjust to your parser. Numbering matches the other SIEM files.
+
+# =====================================================================
+# SECTION A - BEHAVIOUR-BASED FILTERS (primary)
+# =====================================================================
+
+## Filter A1 - Web client error
+deviceCustomString2 IN ("400", "401", "403", "404", "405")
+
+## Filter A4 - Rejected LLM gateway request
+deviceCustomString2 IN ("401", "403", "404", "429")
+AND ( requestUrl CONTAINS "/v1/models" OR requestUrl CONTAINS "/v1/responses" OR requestUrl CONTAINS "/v1/chat/completions"
+      OR requestUrl CONTAINS "/v1/messages" OR requestUrl CONTAINS "/v0/management/config" OR requestUrl CONTAINS "/api/v1/auth/login" )
+
+## Filter A5 - Web, application or database service starts a tool
+sourceProcessName MATCHES "(?i).*(w3wp|httpd|apache2|nginx|php-fpm|php-cgi|java|node|gunicorn|uvicorn|sqlservr|mysqld|mariadbd|postgres).*"
+AND destinationProcessName MATCHES "(?i)(.*[\\/])?(sh|bash|dash|cmd|powershell|pwsh|curl|wget|nc|ncat|certutil|whoami|id|uname|net|nltest|tasklist|python3?|perl)(\.exe)?"
+
+## Filter A6 - Service writes a server-side script
+sourceProcessName MATCHES "(?i).*(w3wp|httpd|apache2|nginx|php-fpm|php-cgi|java|node|sqlservr|mysqld|mariadbd|postgres).*"
+AND filePath MATCHES "(?i).*\.(php|phtml|jsp|jspx|asp|aspx|ashx)"
+
+## Filter A8 - Service contacts a callback or tunnel service
+sourceProcessName MATCHES "(?i).*(w3wp|httpd|apache2|nginx|php-fpm|php-cgi|java|node|sqlservr|mysqld|mariadbd|postgres).*"
+AND deviceCustomString4 MATCHES "(?i).*(webhook\.site|interact\.sh|\.oast\.|ngrok|trycloudflare\.com).*"
+
+## Filter A9f / A9s - Authentication failure / success
+A9f: categoryBehavior = "/Authentication/Verify" AND categoryOutcome = "/Failure"
+A9s: categoryBehavior = "/Authentication/Verify" AND categoryOutcome = "/Success"
+
+## Filter A13 - RC4 service ticket request
+deviceEventClassId ENDSWITH "4769" AND deviceCustomString5 = "0x17"
+AND NOT ( destinationServiceName ENDSWITH "$" OR destinationServiceName = "krbtgt" )
+
+## Filter A14 - WinRM connection
+destinationPort IN (5985, 5986)
+
+# =====================================================================
+# SECTION B - DEFAULT ARTEX INDICATORS (unmodified tooling only - trivially changed)
+# =====================================================================
+
+## Filter B1 - Default User-Agent or web shell access header
+requestClientApplication MATCHES "(?i)(.*(artex-(enrich|pentest|readonly|selfupdate)|\(artex\)|spa-api-recon|scopeweaver).*|norma/.*)"
+OR request CONTAINS "X-ARTX-KEY"
+
+## Filter B3 - Default file and folder names
+filePath MATCHES "(?i).*(artex-probe|artex_stage|ProgramData\\artx|artx_s\d+|artex-i\d{3,}).*"
+
+# =====================================================================
+# CORRELATION RULES
+# =====================================================================
+
+## Rule 1 - ARTEX Web/DB Service Command Burst
+Conditions  : Filter A5
+Aggregation : 5 events within 600 seconds, same destinationHostName, unique deviceCustomString4
+Severity    : High
+
+## Rule 2 - ARTEX Web Shell Retry Burst
+Conditions  : Filter A6
+Aggregation : 3 events within 600 seconds, same destinationHostName, unique filePath
+              (1 event is enough when sourceProcessName is a database process)
+Severity    : High
+
+## Rule 3 - ARTEX Web Path Sweep
+Conditions  : Filter A1
+Aggregation : 50 events within 60 seconds, same sourceAddress, unique requestUrl
+Severity    : Medium
+
+## Rule 4 - ARTEX LLM Gateway Enumeration
+Conditions  : Filter A4
+Aggregation : 3 events within 600 seconds, same sourceAddress, unique requestUrl
+Severity    : Medium
+
+## Rule 5 - ARTEX Service Callback
+Conditions  : Filter A8
+Aggregation : 1 event, grouped by destinationHostName
+Severity    : High
+
+## Rule 6 - ARTEX Spray Then Success
+Conditions  : Filter A9f, 20 unique destinationUserName within 3600 seconds, same sourceAddress
+              -> add sourceAddress to Active List "ARTEX_Spray_Sources" (TTL 1 hour)
+              Second rule: Filter A9s AND sourceAddress IN Active List "ARTEX_Spray_Sources"
+Severity    : Medium (spray) / Critical (success)
+
+## Rule 7 - ARTEX Kerberoasting Burst
+Conditions  : Filter A13
+Aggregation : 10 events within 600 seconds, same destinationUserName, unique destinationServiceName
+Severity    : High
+
+## Rule 8 - ARTEX WinRM Fan-Out
+Conditions  : Filter A14
+Aggregation : 10 events within 600 seconds, same sourceAddress, unique destinationAddress
+Severity    : High
+
+## Rule 9 - ARTEX Default Tooling
+Conditions  : Filter B1 OR Filter B3
+Aggregation : 1 event within 3600 seconds, grouped by sourceAddress / destinationHostName
+Severity    : High (low coverage - unmodified tooling only)
+
+## Rule 10 - ARTEX Multi-Stage Activity (recommended)
+Conditions  : 3 or more different rules above, covering 3 or more ATT&CK tactics, same host, address or user, within 900 seconds
+Severity    : Critical

@@ -1,0 +1,7 @@
+[
+  {"timestamp": "2026-12-01T09:00:01Z", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Computer": "web01", "User": "www-data", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c whoami"},
+  {"timestamp": "2026-12-01T09:00:21Z", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Computer": "web01", "User": "www-data", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c ipconfig /all"},
+  {"timestamp": "2026-12-01T09:00:41Z", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Computer": "web01", "User": "www-data", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c tasklist"},
+  {"timestamp": "2026-12-01T09:01:01Z", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Computer": "web01", "User": "www-data", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c dir C:\\inetpub"},
+  {"timestamp": "2026-12-01T09:01:21Z", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe", "Computer": "web01", "User": "www-data", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c net user"}
+]
